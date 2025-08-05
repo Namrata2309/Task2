@@ -1,0 +1,191 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: clamp(10px, 4vw, 20px);
+  color: #2c3e50;
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.app {
+  background: rgba(255, 255, 255, 0.95);
+  padding: clamp(20px, 5vw, 35px);
+  border-radius: clamp(15px, 3vw, 20px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: min(90vw, 550px);
+  margin: auto;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.input-section {
+  display: flex;
+  gap: clamp(8px, 2vw, 10px);
+  flex-wrap: wrap;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 200px;
+  padding: clamp(10px, 2vw, 15px);
+  border: 2px solid #e0e0e0;
+  border-radius: clamp(6px, 1.5vw, 8px);
+  outline: none;
+  font-size: clamp(14px, 2vw, 1rem);
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+#task-input:focus {
+  border-color: #a1c4fd;
+  box-shadow: 0 0 0 3px rgba(161, 196, 253, 0.2);
+}
+
+#add-btn {
+  padding: clamp(10px, 2vw, 12px) clamp(15px, 3vw, 20px);
+  background: linear-gradient(to right, #4caf50, #45a049);
+  color: white;
+  border: none;
+  border-radius: clamp(6px, 1.5vw, 8px);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+#add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+#task-list {
+  margin-top: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(12px, 2.5vw, 14px) clamp(15px, 3vw, 18px);
+  background: linear-gradient(to right, #f8f9fa, #ffffff);
+  margin-bottom: clamp(8px, 2vw, 12px);
+  border-radius: clamp(8px, 2vw, 10px);
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.task-item span {
+  flex: 1;
+  margin-right: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.task-item.completed span {
+  text-decoration: line-through;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.task-item.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+.task-item button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: clamp(4px, 1vw, 6px);
+  padding: clamp(6px, 1.5vw, 8px) clamp(10px, 2vw, 12px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: clamp(0.85em, 1.5vw, 0.9em);
+  white-space: nowrap;
+}
+
+.task-item button:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+/* Media Queries for better responsiveness */
+@media screen and (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  #task-input {
+    width: 100%;
+  }
+
+  #add-btn {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .task-item span {
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+
+  .task-item button {
+    width: 100%;
+  }
+}
